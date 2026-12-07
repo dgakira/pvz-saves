@@ -1,5 +1,14 @@
 {
  "ok": true,
- "count": 0,
- "items": []
+ "count": 1,
+ "items": [
+  {
+   "id": "20261207-212000_testuser_CN_sl1.zip",
+   "nickname": "testuser",
+   "version": "CN",
+   "slot": "1",
+   "size": 506,
+   "time": "2026-12-07T13:13:07.897301Z"
+  }
+ ]
 }
