@@ -1,0 +1,60 @@
+name: 重建存档清单
+
+on:
+  push:
+    paths:
+      - "saves/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 扫描 saves 目录生成 index.json
+        run: |
+          python3 - <<'PY'
+          import os, json, re, datetime
+
+          base = "saves"
+          items = []
+          if os.path.isdir(base):
+              for name in sorted(os.listdir(base)):
+                  if not name.lower().endswith(".zip"):
+                      continue
+                  path = os.path.join(base, name)
+                  st = os.stat(path)
+                  stem = name[:-4]
+                  parts = stem.split("_")
+                  nick = parts[1] if len(parts) > 1 else "匿名"
+                  ver = parts[2] if len(parts) > 2 else "未知"
+                  slot = parts[3] if len(parts) > 3 else "-"
+                  items.append({
+                      "id": name,
+                      "nickname": nick,
+                      "version": ver,
+                      "slot": slot.replace("sl", ""),
+                      "size": st.st_size,
+                      "time": datetime.datetime.utcfromtimestamp(st.st_mtime).isoformat() + "Z",
+                  })
+          items.sort(key=lambda x: x["time"], reverse=True)
+          with open("index.json", "w", encoding="utf-8") as f:
+              json.dump({"ok": True, "count": len(items), "items": items}, f, ensure_ascii=False, indent=1)
+          print("indexed", len(items))
+          PY
+
+      - name: 提交变更
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.json
+          if git diff --cached --quiet; then
+            echo "无变化"
+          else
+            git commit -m "chore: 重建存档清单"
+            git push
+          fi

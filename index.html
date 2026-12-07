@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PvZ 存档驿站</title>
+<style>
+:root{--bg:#f5f7f2;--card:#fff;--line:#e2e7dc;--text:#1c211a;--sub:#6b7366;--brand:#3f8f4a;--soft:#eaf3ea;}
+@media (prefers-color-scheme:dark){:root{--bg:#141714;--card:#1b201b;--line:#2b312b;--text:#e7ebe5;--sub:#97a194;--brand:#68c274;--soft:#1e2c20;}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.65 -apple-system,"Segoe UI",system-ui,"Microsoft YaHei",sans-serif;}
+.wrap{max-width:980px;margin:0 auto;padding:28px 20px 64px}
+header{margin-bottom:22px}
+h1{font-size:20px;font-weight:500;margin:0 0 4px}
+.sub{color:var(--sub);font-size:13px;margin:0}
+.bar{display:flex;gap:10px;align-items:center;margin:18px 0 16px;flex-wrap:wrap}
+.bar input{max-width:260px;font-family:inherit;font-size:13px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text)}
+.bar input:focus{outline:2px solid var(--soft);border-color:var(--brand)}
+.count{font-size:12px;color:var(--sub);margin-left:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0;font-size:14px;font-weight:500;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{font-size:11px;padding:1px 7px;border-radius:20px;background:var(--soft);color:var(--brand);font-weight:400}
+.meta{font-size:11px;color:var(--sub);display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:8px;margin-top:auto;gap:8px}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--text);padding:4px 10px;border-radius:8px;font-size:12px;cursor:pointer;font-family:inherit;text-decoration:none;display:inline-block}
+.btn:hover{border-color:var(--brand);color:var(--brand)}
+.empty{text-align:center;color:var(--sub);padding:56px 0;font-size:13px}
+footer{margin-top:36px;border-top:1px solid var(--line);padding-top:16px;font-size:12px;color:var(--sub)}
+footer a{color:var(--brand);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>PvZ 存档驿站</h1>
+<p class="sub">植物大战僵尸一代 · 公共存档库</p>
+</header>
+
+<div class="bar">
+<input id="q" placeholder="搜索昵称或版本" oninput="render()">
+<span class="count" id="count"></span>
+</div>
+
+<div class="cards" id="cards"></div>
+<div class="empty" id="empty">正在加载清单…</div>
+
+<footer>
+存档由外挂程序上传，本页只负责浏览与下载。还原前请先退出游戏，否则会被覆盖。
+</footer>
+</div>
+
+<script>
+var ALL = [];
+
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];
+  });
+}
+
+function fmtSize(n){
+  if (n < 1024) return n + " B";
+  if (n < 1048576) return (n / 1024).toFixed(1) + " KB";
+  return (n / 1048576).toFixed(2) + " MB";
+}
+
+function fmtTime(iso){
+  if (!iso) return "";
+  var d = new Date(iso);
+  if (isNaN(d.getTime())) return iso;
+  var p = function(x){ return x < 10 ? "0" + x : "" + x; };
+  return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+}
+
+function render(){
+  var q = document.getElementById("q").value.trim().toLowerCase();
+  var list = ALL.filter(function(it){
+    if (!q) return true;
+    return (it.nickname + " " + it.version + " " + it.slot).toLowerCase().indexOf(q) >= 0;
+  });
+
+  document.getElementById("count").textContent = "共 " + ALL.length + " 份";
+  var empty = document.getElementById("empty");
+  if (ALL.length === 0) {
+    empty.style.display = "block";
+    empty.textContent = "还没有存档。用外挂程序上传第一份。";
+  } else if (list.length === 0) {
+    empty.style.display = "block";
+    empty.textContent = "没有匹配的结果。";
+  } else {
+    empty.style.display = "none";
+  }
+
+  document.getElementById("cards").innerHTML = list.map(function(it){
+    var href = "./saves/" + encodeURIComponent(it.id);
+    return '<div class="card">'
+      + '<h3>' + esc(it.nickname)
+      + '<span class="tag">' + esc(it.version) + (it.slot && it.slot !== "-" ? " · 槽 " + esc(it.slot) : "") + '</span></h3>'
+      + '<div class="meta"><span>' + fmtTime(it.time) + " · " + fmtSize(it.size) + '</span>'
+      + '<a class="btn" href="' + href + '" download>下载</a></div>'
+      + '</div>';
+  }).join("");
+}
+
+function load(){
+  fetch("./index.json?t=" + Date.now())
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      ALL = (d && d.items) || [];
+      render();
+    })
+    .catch(function(){
+      var e = document.getElementById("empty");
+      e.style.display = "block";
+      e.textContent = "清单还没生成，等第一次上传后自动出现。";
+    });
+}
+
+load();
+</script>
+</body>
+</html>
