@@ -1,29 +1,29 @@
 {
   "branch": "main",
-  "date": "2026-12-08 13:04",
-  "notes": "验证自动重启（os.startfile 方式）",
+  "date": "2026-12-08 13:10",
+  "notes": "验证自动重启：本版代码与 9.6 相同，仅版本号 +1，用来确认更新后能自动拉起新进程",
   "parts": [
     {
-      "blob_sha": "3a9713349384e3d4f07fdc9fabbbbcf3558b5331",
+      "blob_sha": "99bc743c3b16dac8ee8427cf03d2d919bf7b0cd6",
       "path": "app/PvZSaves.exe.01",
-      "sha256": "f7e510bd87c9ec9195ec38bdf9451fdbb5c18174330dc547deca1bc9f5a8470d",
+      "sha256": "fcc803d11a955bf3aed034d09738b3ce09f9eb30e858a20744b103ec99dec0e1",
       "size": 4194304
     },
     {
-      "blob_sha": "cbbf58f5e3584208ce992ac20fbc2034ef212b5f",
+      "blob_sha": "1ef8cea5bf2840fb76b45bfa51d36ce3497ac09d",
       "path": "app/PvZSaves.exe.02",
-      "sha256": "bb62046492070034acebbae3e0f0d31adaa3899853531e6eeaa748e938ca53c7",
+      "sha256": "d18540bdc226292fbdad89f66f49945b21ea1480b9603ec0c08839aa1c142901",
       "size": 4194304
     },
     {
-      "blob_sha": "a8cfa767824bfc821e866e53f508ab3991e7a969",
+      "blob_sha": "6c856e2aa1adeb59944a4d7a320ccada4787e54b",
       "path": "app/PvZSaves.exe.03",
-      "sha256": "896844100f0d3600144de4157f1935f9b68b6f29a28563cb85f12df21a444e65",
-      "size": 2608894
+      "sha256": "ffaec60c3f0581cbf01ea2295460a2c0bb473bf2e97b0ae560d9e040e89910e7",
+      "size": 2608019
     }
   ],
   "path": "app/PvZSaves.exe",
-  "sha256": "19fae602a7baf66f958503fd35cc51bb516a9137aa48bb96ce1541c41e450ac3",
-  "size": 10997502,
-  "version": "2026.12.9.5"
+  "sha256": "d63fdbf5f5030495ddb95646ff23dc45ca38b8377399b8b182b2d50f99b049f0",
+  "size": 10996627,
+  "version": "2026.12.9.7"
 }
