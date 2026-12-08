@@ -1,0 +1,29 @@
+{
+  "branch": "main",
+  "date": "2026-12-08 12:53",
+  "notes": "1. 新增自动更新：启动检查、签名校验、下载后自动替换并重启\n2. 整包还原会先清空本机旧槽位，避免多出空槽\n3. 存档下载改走 base64 接口，避开直链卡死\n4. 还原失败/卡住的原因全部写进操作日志",
+  "parts": [
+    {
+      "blob_sha": "7d4220bce5775ba0efeb5fc480fcaa3ab6a18dfa",
+      "path": "app/PvZSaves.exe.01",
+      "sha256": "55d2705e13ae5202938bfea4216fbc6e20466056b6a9f003da526ea8fff80f92",
+      "size": 4194304
+    },
+    {
+      "blob_sha": "a3d527fe727a219a91022f8271fa05dc4fa8b2d8",
+      "path": "app/PvZSaves.exe.02",
+      "sha256": "ee3626d1591496a599efbc7e26d094365eca6be0fbed32822615bb8ef2ff6985",
+      "size": 4194304
+    },
+    {
+      "blob_sha": "677f6ea603647e511b9330a340270cf44c793a23",
+      "path": "app/PvZSaves.exe.03",
+      "sha256": "52ef22e0390537b337c66015d5264e114033c05cccbbe177866d0d072d06eabb",
+      "size": 2606609
+    }
+  ],
+  "path": "app/PvZSaves.exe",
+  "sha256": "cd4bb7d9a9ee861f46c9aa9b84ca4228498780f7c62c7ce8d89c26fca0559291",
+  "size": 10995217,
+  "version": "2026.12.8.1"
+}
