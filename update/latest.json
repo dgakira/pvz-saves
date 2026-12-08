@@ -1,29 +1,29 @@
 {
   "branch": "main",
-  "date": "2026-12-08 13:02",
-  "notes": "重启方式改为系统「双击」语义（os.startfile），并保留 Popen 兜底与存活检测",
+  "date": "2026-12-08 13:04",
+  "notes": "验证自动重启（os.startfile 方式）",
   "parts": [
     {
-      "blob_sha": "1ca38c55ce77d940726a1717819c26546e6a0c8c",
+      "blob_sha": "3a9713349384e3d4f07fdc9fabbbbcf3558b5331",
       "path": "app/PvZSaves.exe.01",
-      "sha256": "d93d6fc3a4d7a0f333447d8809852cfe4ac9defc4d795b42e02ec93dc5dda53a",
+      "sha256": "f7e510bd87c9ec9195ec38bdf9451fdbb5c18174330dc547deca1bc9f5a8470d",
       "size": 4194304
     },
     {
-      "blob_sha": "a4032b0eb51c97509ce286a342f251972a38918f",
+      "blob_sha": "cbbf58f5e3584208ce992ac20fbc2034ef212b5f",
       "path": "app/PvZSaves.exe.02",
-      "sha256": "e3333c91234b36a9cb1bff8765ae3796e102276dd3ecc21f43ba6da84af3bc22",
+      "sha256": "bb62046492070034acebbae3e0f0d31adaa3899853531e6eeaa748e938ca53c7",
       "size": 4194304
     },
     {
-      "blob_sha": "b3c806d6a9b1470ab9e4d30ce9e636d4237c6bc4",
+      "blob_sha": "a8cfa767824bfc821e866e53f508ab3991e7a969",
       "path": "app/PvZSaves.exe.03",
-      "sha256": "5ab8c38f3bf51be90aa21aafd27e4c98b428a0ebe8173d57a3d0fac30fdd5215",
-      "size": 2609346
+      "sha256": "896844100f0d3600144de4157f1935f9b68b6f29a28563cb85f12df21a444e65",
+      "size": 2608894
     }
   ],
   "path": "app/PvZSaves.exe",
-  "sha256": "c31b0d640a6eea156fe3d35273136939635ee0f83cc7144fd507b9458e335013",
-  "size": 10997954,
-  "version": "2026.12.9.4"
+  "sha256": "19fae602a7baf66f958503fd35cc51bb516a9137aa48bb96ce1541c41e450ac3",
+  "size": 10997502,
+  "version": "2026.12.9.5"
 }
