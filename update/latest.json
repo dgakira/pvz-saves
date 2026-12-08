@@ -1,29 +1,29 @@
 {
   "branch": "main",
-  "date": "2026-12-08 12:58",
-  "notes": "修复更新后自动重启失败：启动新实例前清掉 PyInstaller 的 _MEIPASS2 / _PYI_* 环境变量，避免子进程复用父进程临时目录",
+  "date": "2026-12-08 12:59",
+  "notes": "验证自动重启：本版仅用于确认更新后能自动拉起新进程",
   "parts": [
     {
-      "blob_sha": "11a6915e53fa641c66f8377c9d1a0f0d2349c60a",
+      "blob_sha": "77bd0f108bb07c53d5a022ffa399ee42a3382c0a",
       "path": "app/PvZSaves.exe.01",
-      "sha256": "b069effa3f48f12572aeccfab9638f0ca2c246fa57ce36aa33ed74956b6807df",
+      "sha256": "dbfd0fb9f7415523e9f25c30d57c3343d931306eb9a0fb8a0440ad379d9ed7ce",
       "size": 4194304
     },
     {
-      "blob_sha": "2349dde6090d211da827111becdcb2a87f20fd96",
+      "blob_sha": "68d1abf5a3713f1f5d9becddbcf22e8f1da21c23",
       "path": "app/PvZSaves.exe.02",
-      "sha256": "461d2aa4b898b15594b6c250077776f290a88cdc3629babaa502da071cd7155f",
+      "sha256": "c432d38c184c2160aba44463bb39ddeb723623b582f76337a137b4f69960b3fc",
       "size": 4194304
     },
     {
-      "blob_sha": "254a1d3f25700cf9f20d0eca0e1c2de9847077a5",
+      "blob_sha": "410bb0016b2095511ee07c4e99a12bcc7976771f",
       "path": "app/PvZSaves.exe.03",
-      "sha256": "609db915a463de249229a789d33fb3b6e6cfa07ec992e4e2f68a7c2b4917f085",
-      "size": 2608297
+      "sha256": "5f2ab7235f7c5ee55e5dfd4b274ae04b47acbb0df56292186e74ad7db633dc4f",
+      "size": 2607474
     }
   ],
   "path": "app/PvZSaves.exe",
-  "sha256": "929b339c03c58019baca61fd6a63f99ae4c613b8c6e9741ffd36400362ce9081",
-  "size": 10996905,
-  "version": "2026.12.9.2"
+  "sha256": "c286b937a5c2c3448558c835504809d3257aa6c20adbefb6f61e798f0ba77401",
+  "size": 10996082,
+  "version": "2026.12.9.3"
 }
